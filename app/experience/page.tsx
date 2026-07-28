@@ -1,0 +1,4 @@
+import PageHero from '@/components/PageHero';
+import { experience } from '@/data/profile';
+export const metadata={title:'Experience'};
+export default function Experience(){return <><PageHero eyebrow="Career journey" title="A decade of building, scaling and leading." copy="From hands-on engineering to platform architecture and technical leadership across SaaS, telecom, automotive, travel and media."/><section className="section container"><div className="timeline">{experience.map((x,i)=><article className="timeline-item" key={x.company}><div className="timeline-marker">{String(i+1).padStart(2,'0')}</div><div className="timeline-content"><div className="job-head"><div><h2>{x.role}</h2><h3>{x.company}</h3></div><span>{x.period}</span></div><p>{x.summary}</p><div className="tags">{x.tags.map(t=><span key={t}>{t}</span>)}</div></div></article>)}</div></section></>}
